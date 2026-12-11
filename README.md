@@ -21,6 +21,7 @@ Images are published to GitHub Container Registry: https://github.com/mateuszdra
 ## Tags
 
 Follows similar tagging and versioning scheme as the official repository.
+To build a specific (including past) version, run the **Build and Push** workflow manually and enter only the version number (for example, `31.0.0`). Leave it blank to build the latest release. The workflow adds the Apache and FPM variants automatically.
 
 examples:
 
