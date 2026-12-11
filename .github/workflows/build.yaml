@@ -2,6 +2,11 @@ name: Build and Push
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Nextcloud version to build (e.g. 31.0.0); leave blank for latest"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -22,4 +27,6 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and Push
+        env:
+          NEXTCLOUD_VERSION: ${{ inputs.version }}
         run: "bash build.sh"
