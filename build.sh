@@ -5,7 +5,7 @@ if [[ -d docker ]]; then
 fi
 
 project_root=${PWD}
-baseRegistry="coolapso/nextcloud-full"
+baseRegistry="ghcr.io/mateuszdrab/docker-nextcloud-full"
 
 # No need to clone now that the repo is using patched  docker files 
 # git clone https://github.com/nextcloud/docker.git
@@ -18,7 +18,7 @@ version=$(curl -s https://api.github.com/repos/nextcloud/server/releases/latest 
 version_check() {
   build_type=$1
   if [[ -z $SKIP_RELEASE_CHECK ]]; then
-    if curl -s -S "https://registry.hub.docker.com/v2/repositories/coolapso/nextcloud-full/tags/" | jq '."results"[]["name"]' | grep -q "${version#v}-${build_type}"; then
+    if docker manifest inspect "${baseRegistry}:${version#v}-${build_type}" >/dev/null 2>&1; then
       echo "Version ${version#v}-${build_type} already published, nothing to do..."
       return 1
     fi
