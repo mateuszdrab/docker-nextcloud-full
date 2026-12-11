@@ -9,7 +9,11 @@ baseRegistry="ghcr.io/mateuszdrab/docker-nextcloud-full"
 
 # No need to clone now that the repo is using patched  docker files 
 # git clone https://github.com/nextcloud/docker.git
-version=$(curl -s https://api.github.com/repos/nextcloud/server/releases/latest | jq -r '.name')
+if [[ -n "${NEXTCLOUD_VERSION:-}" ]]; then
+  version=$NEXTCLOUD_VERSION
+else
+  version=$(curl -s https://api.github.com/repos/nextcloud/server/releases/latest | jq -r '.name')
+fi
 
 # Checkout the upstream docker repo at the specific version tag so the example
 # Dockerfiles match the release we are building.
